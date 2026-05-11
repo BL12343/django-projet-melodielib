@@ -1,0 +1,28 @@
+{% extends "music/base.html" %}
+{% load music_extras %}
+{% block title %}{{ musique.titre }} - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="surface detail-panel">
+    <div class="detail-icon"><i class="bi bi-play-circle-fill"></i></div>
+    <div>
+        <p class="section-kicker">{{ musique.genre }}</p>
+        <h1>{{ musique.titre }}</h1>
+        <p class="lead mb-3">{{ musique.artiste }}</p>
+        <div class="meta-grid">
+            <span><i class="bi bi-clock"></i> {{ musique.duree|duration_short }}</span>
+            <span><i class="bi bi-calendar3"></i> {{ musique.date_sortie|date:"d/m/Y" }}</span>
+            <span><i class="bi bi-flag"></i> {{ musique.artiste.nationalite|default:"-" }}</span>
+        </div>
+        {% if musique.description %}
+            <p class="mt-4">{{ musique.description }}</p>
+        {% endif %}
+        <div class="mt-4 d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="{% url 'music:musique_list' %}">Retour</a>
+            {% if user.is_staff %}
+                <a class="btn btn-primary" href="{% url 'music:musique_update' musique.pk %}">Modifier</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

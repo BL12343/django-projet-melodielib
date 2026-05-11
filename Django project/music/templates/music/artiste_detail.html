@@ -1,0 +1,54 @@
+{% extends "music/base.html" %}
+{% load music_extras %}
+{% block title %}{{ artiste.nom_artiste }} - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="surface detail-panel mb-4">
+    <div class="detail-icon"><i class="bi bi-mic-fill"></i></div>
+    <div>
+        <p class="section-kicker">Artiste</p>
+        <h1>{{ artiste.nom_artiste }}</h1>
+        <p class="lead mb-3">{{ artiste.nationalite|default:"Nationalite non renseignee" }}</p>
+        <div class="meta-grid">
+            <span><i class="bi bi-music-note-list"></i> {{ stats.track_count }} titre{{ stats.track_count|pluralize }}</span>
+            <span><i class="bi bi-clock"></i> {{ stats.total_duration|duration_short }}</span>
+        </div>
+        {% if artiste.biographie %}
+            <p class="mt-4">{{ artiste.biographie }}</p>
+        {% endif %}
+        <div class="mt-4 d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="{% url 'music:artiste_list' %}">Retour</a>
+            {% if user.is_staff %}
+                <a class="btn btn-primary" href="{% url 'music:artiste_update' artiste.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger" href="{% url 'music:artiste_delete' artiste.pk %}">Supprimer</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<section class="surface">
+    <div class="section-heading mb-3">
+        <div>
+            <p class="section-kicker">Titres</p>
+            <h2>Musiques de cet artiste</h2>
+        </div>
+        {% if user.is_staff %}
+            <a class="btn btn-sm btn-primary" href="{% url 'music:musique_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+        {% endif %}
+    </div>
+    <div class="track-stack">
+        {% for musique in musiques %}
+            <a class="track-row" href="{% url 'music:musique_detail' musique.pk %}">
+                <span class="track-icon"><i class="bi bi-play-fill"></i></span>
+                <span>
+                    <strong>{{ musique.titre }}</strong>
+                    <small>{{ musique.genre }} · {{ musique.date_sortie|date:"d/m/Y" }}</small>
+                </span>
+                <span class="track-duration">{{ musique.duree|duration_short }}</span>
+            </a>
+        {% empty %}
+            <p class="empty-state">Aucune musique pour cet artiste.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "music/base.html" %}
+{% block title %}Artistes - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="section-heading mb-3">
+    <div>
+        <p class="section-kicker">Catalogue</p>
+        <h1>Artistes</h1>
+    </div>
+    {% if user.is_staff %}
+        <a class="btn btn-primary" href="{% url 'music:artiste_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+    {% endif %}
+</div>
+<div class="row g-3">
+    {% for artiste in artistes %}
+        <div class="col-md-6 col-xl-4">
+            <article class="surface artist-card">
+                <div class="avatar"><i class="bi bi-mic-fill"></i></div>
+                <h2><a class="card-title-link" href="{% url 'music:artiste_detail' artiste.pk %}">{{ artiste.nom_artiste }}</a></h2>
+                <p>{{ artiste.nationalite|default:"Nationalite non renseignee" }}</p>
+                <span class="badge text-bg-light">{{ artiste.track_count }} titre{{ artiste.track_count|pluralize }}</span>
+                {% if artiste.biographie %}<p class="bio">{{ artiste.biographie }}</p>{% endif %}
+                {% if user.is_staff %}
+                    <div class="mt-3 d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'music:artiste_detail' artiste.pk %}">Voir</a>
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'music:artiste_update' artiste.pk %}">Modifier</a>
+                        <a class="btn btn-sm btn-outline-danger" href="{% url 'music:artiste_delete' artiste.pk %}">Supprimer</a>
+                    </div>
+                {% else %}
+                    <div class="mt-3">
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'music:artiste_detail' artiste.pk %}">Voir</a>
+                    </div>
+                {% endif %}
+            </article>
+        </div>
+    {% empty %}
+        <p class="empty-state">Aucun artiste.</p>
+    {% endfor %}
+</div>
+{% endblock %}

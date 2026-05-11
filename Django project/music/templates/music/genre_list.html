@@ -1,0 +1,34 @@
+{% extends "music/base.html" %}
+{% block title %}Genres - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="section-heading mb-3">
+    <div>
+        <p class="section-kicker">Catalogue</p>
+        <h1>Genres</h1>
+    </div>
+    {% if user.is_staff %}
+        <a class="btn btn-primary" href="{% url 'music:genre_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+    {% endif %}
+</div>
+<div class="genre-grid">
+    {% for genre in genres %}
+        <article class="surface genre-card">
+            <i class="bi bi-disc"></i>
+            <h2><a class="card-title-link" href="{% url 'music:genre_detail' genre.pk %}">{{ genre.nom_genre }}</a></h2>
+            <p>{{ genre.track_count }} titre{{ genre.track_count|pluralize }}</p>
+            {% if user.is_staff %}
+                <div class="d-flex gap-2 justify-content-center">
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'music:genre_detail' genre.pk %}">Voir</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'music:genre_update' genre.pk %}">Modifier</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'music:genre_delete' genre.pk %}">Supprimer</a>
+                </div>
+            {% else %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'music:genre_detail' genre.pk %}">Voir</a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p class="empty-state">Aucun genre.</p>
+    {% endfor %}
+</div>
+{% endblock %}

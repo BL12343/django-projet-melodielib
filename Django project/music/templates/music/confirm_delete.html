@@ -1,0 +1,17 @@
+{% extends "music/base.html" %}
+{% block title %}Supprimer - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="form-shell">
+    <form class="surface" method="post">
+        {% csrf_token %}
+        <p class="section-kicker">Confirmation</p>
+        <h1>Supprimer</h1>
+        <p class="lead">Confirmer la suppression de <strong>{{ object }}</strong>.</p>
+        <div class="d-flex gap-2">
+            <button class="btn btn-danger" type="submit">Supprimer</button>
+            <a class="btn btn-outline-secondary" href="{{ request.META.HTTP_REFERER|default:'/' }}">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

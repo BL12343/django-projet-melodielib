@@ -1,0 +1,82 @@
+{% extends "music/base.html" %}
+{% load music_extras %}
+{% block title %}MelodyLib - Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero mb-4">
+    <div>
+        <p class="section-kicker">Bibliotheque musicale</p>
+        <h1>MelodyLib</h1>
+        <p class="hero-copy">Gestion des titres, artistes, genres et statistiques de playlist.</p>
+    </div>
+    <div class="hero-meter">
+        <i class="bi bi-vinyl-fill"></i>
+        <span>{{ stats.track_count }} titres</span>
+    </div>
+</section>
+
+<section class="stats-grid mb-4">
+    <div class="stat-card">
+        <span>Musiques</span>
+        <strong>{{ stats.track_count }}</strong>
+    </div>
+    <div class="stat-card accent-a">
+        <span>Artistes</span>
+        <strong>{{ artist_count }}</strong>
+    </div>
+    <div class="stat-card accent-b">
+        <span>Duree totale</span>
+        <strong>{{ stats.total_duration|duration_short }}</strong>
+    </div>
+</section>
+
+<div class="row g-4">
+    <section class="col-lg-8">
+        <div class="surface">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Recents</p>
+                    <h2>Dernieres sorties</h2>
+                </div>
+                <a class="btn btn-sm btn-primary" href="{% url 'music:musique_list' %}">
+                    <i class="bi bi-music-note-list"></i> Voir tout
+                </a>
+            </div>
+            <div class="track-stack">
+                {% for musique in latest %}
+                    <a class="track-row" href="{% url 'music:musique_detail' musique.pk %}">
+                        <span class="track-icon"><i class="bi bi-play-fill"></i></span>
+                        <span>
+                            <strong>{{ musique.titre }}</strong>
+                            <small>{{ musique.artiste }} · {{ musique.genre }}</small>
+                        </span>
+                        <span class="track-duration">{{ musique.duree|duration_short }}</span>
+                    </a>
+                {% empty %}
+                    <p class="empty-state">Aucune musique pour le moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="col-lg-4">
+        <div class="surface">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Genres</p>
+                    <h2>Repartition</h2>
+                </div>
+            </div>
+            <div class="genre-list">
+                {% for genre in genre_stats %}
+                    <div class="genre-line">
+                        <span>{{ genre.nom_genre }}</span>
+                        <strong>{{ genre.track_count }}</strong>
+                    </div>
+                {% empty %}
+                    <p class="empty-state">Aucun genre enregistre.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

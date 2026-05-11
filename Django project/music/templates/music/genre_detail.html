@@ -1,0 +1,50 @@
+{% extends "music/base.html" %}
+{% load music_extras %}
+{% block title %}{{ genre.nom_genre }} - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="surface detail-panel mb-4">
+    <div class="detail-icon"><i class="bi bi-disc-fill"></i></div>
+    <div>
+        <p class="section-kicker">Genre</p>
+        <h1>{{ genre.nom_genre }}</h1>
+        <div class="meta-grid">
+            <span><i class="bi bi-music-note-list"></i> {{ stats.track_count }} titre{{ stats.track_count|pluralize }}</span>
+            <span><i class="bi bi-clock"></i> {{ stats.total_duration|duration_short }}</span>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <a class="btn btn-outline-secondary" href="{% url 'music:genre_list' %}">Retour</a>
+            {% if user.is_staff %}
+                <a class="btn btn-primary" href="{% url 'music:genre_update' genre.pk %}">Modifier</a>
+                <a class="btn btn-outline-danger" href="{% url 'music:genre_delete' genre.pk %}">Supprimer</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<section class="surface">
+    <div class="section-heading mb-3">
+        <div>
+            <p class="section-kicker">Titres</p>
+            <h2>Musiques de ce genre</h2>
+        </div>
+        {% if user.is_staff %}
+            <a class="btn btn-sm btn-primary" href="{% url 'music:musique_create' %}"><i class="bi bi-plus-lg"></i> Ajouter</a>
+        {% endif %}
+    </div>
+    <div class="track-stack">
+        {% for musique in musiques %}
+            <a class="track-row" href="{% url 'music:musique_detail' musique.pk %}">
+                <span class="track-icon"><i class="bi bi-play-fill"></i></span>
+                <span>
+                    <strong>{{ musique.titre }}</strong>
+                    <small>{{ musique.artiste }} · {{ musique.date_sortie|date:"d/m/Y" }}</small>
+                </span>
+                <span class="track-duration">{{ musique.duree|duration_short }}</span>
+            </a>
+        {% empty %}
+            <p class="empty-state">Aucune musique pour ce genre.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

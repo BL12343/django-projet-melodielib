@@ -1,0 +1,25 @@
+{% extends "music/base.html" %}
+{% block title %}Genre - MelodyLib{% endblock %}
+
+{% block content %}
+<div class="form-shell">
+    <div class="section-heading mb-3">
+        <div>
+            <p class="section-kicker">Curateur</p>
+            <h1>{% if object %}Modifier{% else %}Ajouter{% endif %} un genre</h1>
+        </div>
+    </div>
+    <form class="surface" method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="form-text text-danger">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-outline-secondary" href="{% url 'music:genre_list' %}">Annuler</a>
+    </form>
+</div>
+{% endblock %}
